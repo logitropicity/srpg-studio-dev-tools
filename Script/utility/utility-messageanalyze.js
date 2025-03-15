@@ -1592,9 +1592,12 @@ DataVariable.Act = defineObject(BaseDataVariable,
 DataVariable.Pdb = defineObject(BaseDataVariable,
 {
 	getList: function() {
-		// This method can be called for games that change unit names.
-		// return root.getMetaSession().getTotalPlayerList();
-		return root.getBaseData().getPlayerList();
+		var sceneType = root.getBaseScene();
+		
+		// In the title scene, root.getMetaSession().getTotalPlayerList() cannot be called because the MetaSession object has not been initialized.
+		// It is undesirable to always call root.getBaseData().getPlayerList().
+		// In this case, even if the name is dynamically changed by "Change Unit Info" or unit.setName(), it is not reflected.
+		return sceneType === SceneType.TITLE || sceneType === SceneType.EVENTTEST ? root.getBaseData().getPlayerList() : root.getMetaSession().getTotalPlayerList();
 	},
 	
 	getKey: function() {

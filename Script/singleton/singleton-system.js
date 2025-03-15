@@ -442,6 +442,9 @@ var PosChecker = {
 		
 		// Get "terrain" associated with a specified position.
 		terrain = this.getTerrainFromPos(x, y);
+		if (terrain === null) {
+			return 0;
+		}
 		
 		// Get "Consume Mov" which is needed to move to terrain.
 		movePoint = terrain.getMovePoint(unit);
@@ -1484,6 +1487,21 @@ var UnitProvider = {
 			this.recoveryUnit(unit);
 			// Execute after deactivating fusion.
 			this._resetPos(unit);
+		}
+	},
+	
+	// If the "Heal player units upon entering the battle prep screen" is disabled, an injured unit is treated as incapacitated.
+	recoveryPlayerListWithoutHp: function() {
+		var i, unit, oldHp;
+		var list = PlayerList.getMainList();
+		var count = list.getCount();
+		
+		for (i = 0; i < count; i++) {
+			unit = list.getData(i);
+			oldHp = unit.getHp();
+			this.recoveryUnit(unit);
+			this._resetPos(unit);
+			unit.setHp(oldHp);
 		}
 	},
 	

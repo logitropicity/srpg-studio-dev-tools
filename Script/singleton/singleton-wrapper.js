@@ -186,11 +186,11 @@ var EnvironmentControl = {
 		return root.getMetaSession().getDefaultEnvironmentValue(17);
 	},
 	
-	isDamagePopup: function() {
+	isMapUnitSymbol: function() {
 		return root.getMetaSession().getDefaultEnvironmentValue(18) === 0;
 	},
 	
-	isMapUnitSymbol: function() {
+	isDamagePopup: function() {
 		return root.getMetaSession().getDefaultEnvironmentValue(19) === 0;
 	},
 	

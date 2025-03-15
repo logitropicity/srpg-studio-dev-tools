@@ -913,7 +913,7 @@ var UnitWaitFlowEntry = defineObject(BaseFlowEntry,
 		
 		unit.setMostResentMov(0);
 		
-		// Unless it's unlimited action, then wait.
+		// Unless it's "Infinite Actions", then wait.
 		if (!Miscellaneous.isPlayerFreeAction(unit)) {
 			unit.setWait(true);
 		}
@@ -978,7 +978,7 @@ var ReactionFlowEntry = defineObject(BaseFlowEntry,
 			return EnterResult.NOTENTER;
 		}
 		
-		// Action again doesn't occur when it's unlimited action.
+		// Action again doesn't occur when it's "Infinite Actions".
 		if (Miscellaneous.isPlayerFreeAction(this._targetUnit)) {
 			return EnterResult.NOTENTER;
 		}

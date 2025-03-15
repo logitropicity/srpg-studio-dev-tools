@@ -458,7 +458,7 @@ var RestNextFlowEntry = defineObject(BaseFlowEntry,
 );
 
 var RestCommand = defineObject(BaseListCommandManager,
-{	
+{
 	getPositionX: function() {
 		return LayoutControl.getRelativeX(8);
 	},

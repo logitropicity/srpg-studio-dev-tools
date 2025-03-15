@@ -60,7 +60,7 @@ var UnitCommand = defineObject(BaseListCommandManager,
 			return false;
 		}
 		
-		// When it's unlimited action, move again doesn't occur.
+		// When it's "Infinite Actions", move again doesn't occur.
 		if (Miscellaneous.isPlayerFreeAction(unit)) {
 			return false;
 		}

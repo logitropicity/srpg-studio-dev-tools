@@ -196,6 +196,8 @@ var FusionControl = {
 		var fusionData = FusionControl.getFusionData(unit);
 		var isChildCheck = false;
 		
+		index = ParamGroup.getParameterType(index);
+		
 		if (fusionData !== null) {
 			// If normal fusion, get "Correction while fusion".
 			calc = fusionData.getStatusCalculation();
@@ -216,7 +218,6 @@ var FusionControl = {
 		}
 		
 		if (calc !== null) {
-			index = ParamGroup.getParameterType(index);
 			if (isChildCheck) {
 				childValue = SymbolCalculator.calculateEx(child, index, calc);
 				value = SymbolCalculator.calculate(n, childValue, calc.getOperatorSymbol(index));

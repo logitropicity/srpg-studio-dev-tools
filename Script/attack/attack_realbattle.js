@@ -2189,23 +2189,6 @@ var UIBattleLayout = defineObject(BaseObject,
 		return -32;
 	},
 	
-	_getLifeGadget: function(battler) {
-		var gadget;
-		var type = battler.getUnit().getUnitType();
-		
-		if (type === UnitType.PLAYER) {
-			gadget = root.queryUI('battleplayer_gadget');
-		}
-		else if (type === UnitType.ENEMY) {
-			gadget = root.queryUI('battleenemy_gadget');
-		}
-		else {
-			gadget = root.queryUI('battlepartner_gadget');
-		}
-		
-		return gadget;
-	},
-	
 	_getBackgroundImage: function() {
 		var mapInfo = root.getCurrentSession().getCurrentMapInfo();
 		var pic = mapInfo.getFixedBackgroundImage();
